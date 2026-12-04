@@ -19,13 +19,16 @@
    "title": "Devotion",
    "artists": "Ceevox",
    "genre": "Progressive House",
-   "status": "upcoming",
+   "status": "out",
    "date": "2026-12-04",
    "preorderDate": "2026-11-20",
    "cover": "covers/devotion.jpg",
    "links": {
     "presave": "https://hypeddit.com/ceevox/devotion",
-    "traxsource": "https://www.traxsource.com/title/2911427/devotion-original"
+    "traxsource": "https://www.traxsource.com/title/2911427/devotion-original",
+    "spotify": "https://open.spotify.com/album/00jQON7k9aShqcZ0UevjLV",
+    "apple": "https://music.apple.com/us/album/devotion-original-single/6830617701",
+    "beatport": "https://www.beatport.com/release/devotion-original/7683720"
    },
    "preview": "previews/devotion.mp3"
   },
