@@ -26,6 +26,9 @@
     return up[0] || releases.slice().sort(byDateDesc)[0];
   }
 
+  // "As We Live (Caveman Mix)" shows the mix name on its own smaller line.
+  function titleHtml(t) { var m = /^(.+?)\s*\((.+)\)$/.exec(t); return m ? esc(m[1]) + ' <span class="mix">(' + esc(m[2]) + ")</span>" : esc(t); }
+
   function renderHero(releases) {
     // Hero = the soonest upcoming release; if nothing is upcoming, the newest release.
     var r = heroPick(releases);
@@ -34,21 +37,21 @@
     var up = isUpcoming(r);
     $("hero-bg").style.backgroundImage = "url('" + r.cover + "')";
     var img = $("hero-cover"); img.src = r.cover; img.alt = r.title + " cover art";
-    $("hero-title").textContent = r.title;
+    $("hero-title").innerHTML = titleHtml(r.title);
     $("hero-artist").textContent = r.artists;
     var chip = up ? "Out " + fmt(r.date) : "Out now";
     if (r.genre) chip += " · " + r.genre;
     $("hero-chip").textContent = chip;
     var L = r.links || {}, html = "";
     if (up) {
-      if (L.presave) html += ext(L.presave, "Pre-save", "btn btn-teal");
-      if (L.traxsource && r.preorderDate) html += ext(L.traxsource, (r.preorderDate <= today() ? "Pre-order" : "Pre-order " + fmt(r.preorderDate)) + " on Traxsource", "btn btn-gold");
+      if (L.presave) html += ext(L.presave, "Pre-save", "btn btn-main");
+      if (L.traxsource && r.preorderDate) html += ext(L.traxsource, (r.preorderDate <= today() ? "Pre-order" : "Pre-order " + fmt(r.preorderDate)) + " on Traxsource", "btn btn-cream");
       $("hero-meta").textContent = r.preorderDate ? "Traxsource exclusive " + fmt(r.preorderDate) + " · Everywhere " + fmt(r.date) : "Everywhere " + fmtLong(r.date);
     } else {
       var listen = L.smartlink || L.spotify || L.presave;
-      if (listen) html += ext(listen, "Listen now", "btn btn-teal");
+      if (listen) html += ext(listen, "Listen now", "btn btn-main");
       var buy = L.traxsource || L.beatport;
-      if (buy) html += ext(buy, "Buy on " + (L.traxsource ? "Traxsource" : "Beatport"), "btn btn-gold");
+      if (buy) html += ext(buy, "Buy on " + (L.traxsource ? "Traxsource" : "Beatport"), "btn btn-cream");
       $("hero-meta").textContent = r.date ? "Released " + fmtLong(r.date) : "Out now on Dandelion Musica";
     }
     $("hero-actions").innerHTML = html;
@@ -138,7 +141,7 @@
 
   function renderNews(news) {
     $("news-grid").innerHTML = news.map(function (n) {
-      var img = n.image ? '<div class="news-img"><img src="' + esc(n.image) + '" alt="" loading="lazy"></div>' : '<div class="news-img fallback" aria-hidden="true">DM</div>';
+      var img = n.image ? '<div class="news-img"><img src="' + esc(n.image) + '" alt="" loading="lazy"></div>' : '<div class="news-img fallback" aria-hidden="true">DDM</div>';
       return '<a class="news" href="' + esc(n.link || "#") + '" target="_blank" rel="noopener">' + img + NEWTAB +
         '<div class="news-body"><time datetime="' + esc(n.date) + '">' + esc(fmtLong(n.date)) + "</time><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p></div></a>";
     }).join("");
@@ -186,10 +189,10 @@
   function setupJoin(site) {
     var dlg = $("join-dialog"); if (!dlg || !site.joinForm || typeof dlg.showModal !== "function") return;
     var form = $("jd-form"), email = $("jd-email"), err = $("jd-error"), done = $("jd-done"), submit = $("jd-submit");
-    var follow = [ext("https://open.spotify.com/playlist/" + site.playlistId, "Follow the label playlist", "btn btn-teal")];
+    var follow = [ext("https://open.spotify.com/playlist/" + site.playlistId, "Follow the label playlist", "btn btn-main")];
     var ig = site.social && site.social["Dandelion Musica"] && site.social["Dandelion Musica"].Instagram;
     if (ig) follow.push(ext(ig, "Follow Dandelion Musica on Instagram", "btn btn-ghost"));
-    if (heroRelease && isUpcoming(heroRelease) && heroRelease.links && heroRelease.links.presave) follow.unshift(ext(heroRelease.links.presave, "Pre-save " + heroRelease.title, "btn btn-gold"));
+    if (heroRelease && isUpcoming(heroRelease) && heroRelease.links && heroRelease.links.presave) follow.unshift(ext(heroRelease.links.presave, "Pre-save " + heroRelease.title, "btn btn-cream"));
     $("jd-follow").innerHTML = follow.join("");
     document.querySelectorAll('a[href="' + site.joinUrl + '"], .join-link').forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); err.hidden = true; dlg.showModal(); setTimeout(function () { (done.hidden ? email : done).focus(); }, 30); });
@@ -221,8 +224,8 @@
     setupPixel(site);
     setupJoin(site);
     var cta = site.demoFormUrl
-      ? ext(site.demoFormUrl, "Submit a demo", "btn btn-gold btn-lg") + "<small>Takes 2 minutes. We reply within 3 weeks if it fits.</small>"
-      : '<a class="btn btn-gold btn-lg" href="mailto:' + esc(site.demoEmail) + '?subject=Demo%20for%20Dandelion%20Musica">Email your demo</a><small>' + esc(site.demoEmail) + "</small>";
+      ? ext(site.demoFormUrl, "Submit a demo", "btn btn-cream btn-lg") + "<small>Takes 2 minutes. We reply within 3 weeks if it fits.</small>"
+      : '<a class="btn btn-cream btn-lg" href="mailto:' + esc(site.demoEmail) + '?subject=Demo%20for%20Dandelion%20Musica">Email your demo</a><small>' + esc(site.demoEmail) + "</small>";
     $("demo-cta").innerHTML = cta;
     document.querySelectorAll('a[href="https://hypeddit.com/dannydeleon"]').forEach(function (a) { if (site.joinUrl) a.href = site.joinUrl; });
     setupPlayer(site.playlistId);
